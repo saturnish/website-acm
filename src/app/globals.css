@@ -1,20 +1,42 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-acm-blue: oklch(0.55 0.15 250);
-  --color-acm-blue-dark: oklch(0.45 0.15 250);
-  --color-acm-blue-light: oklch(0.65 0.15 250);
-  --color-acm-yellow: oklch(0.8 0.15 85);
-  --color-acm-yellow-dark: oklch(0.7 0.15 85);
-  --color-surface: oklch(0.98 0.005 250);
-  --color-surface-hover: oklch(0.96 0.005 250);
-  --color-dark-text: oklch(0.2 0.02 250);
-  --color-muted: oklch(0.5 0.02 250);
-  --color-border: oklch(0.9 0.01 250);
-  --color-background: oklch(0.99 0.003 250);
-  --color-foreground: oklch(0.2 0.02 250);
+  --color-acm-blue: #2563EB;
+  --color-acm-blue-dark: #1D4ED8;
+  --color-acm-blue-light: #60A5FA;
+  --color-acm-yellow: #F59E0B;
+  --color-acm-yellow-dark: #D97706;
+  --color-surface: #F8FAFC;
+  --color-surface-hover: #F1F5F9;
+  --color-dark-text: #0F172A;
+  --color-muted: #64748B;
+  --color-border: #E2E8F0;
+  --color-background: #FFFFFF;
+  --color-foreground: #0F172A;
   --font-sans: var(--font-inter);
   --font-display: var(--font-sora);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-delayed: float-delayed 7s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 5s ease-in-out infinite;
+  --animate-spin-slow: rotate-slow 20s linear infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  @keyframes float-delayed {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(10px) scale(1.05); }
+  }
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.15; filter: blur(40px); }
+    50% { opacity: 0.35; filter: blur(60px); }
+  }
+  @keyframes rotate-slow {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
 }
 
 body {

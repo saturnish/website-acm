@@ -12,6 +12,8 @@ const navLinks = [
   { href: "/events", label: "Events" },
   { href: "/blog", label: "Blogs" },
   { href: "/team", label: "Core Team" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/resources", label: "Resources" },
 ];
 
 export default function Navbar() {
@@ -27,17 +29,17 @@ export default function Navbar() {
             <Image
               src="/acm-logo.png"
               alt="ACM Logo"
-              width={40}
-              height={40}
+              width={48}
+              height={48}
               priority
               unoptimized
-              className="w-9 h-9 sm:w-10 sm:h-10"
+              className="w-10 h-10 sm:w-12 sm:h-12"
             />
             <div className="flex flex-col">
-              <span className="font-display text-base sm:text-lg font-bold text-dark-text tracking-tight leading-tight">
+              <span className="font-display text-sm sm:text-base font-bold text-dark-text tracking-tight leading-none">
                 ACM
               </span>
-              <span className="text-[10px] sm:text-xs text-muted font-medium leading-tight">
+              <span className="text-[10px] sm:text-xs text-muted font-medium mt-1">
                 SRM University AP
               </span>
             </div>
@@ -54,9 +56,9 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`font-display relative px-4 py-2 text-sm font-medium transition-colors duration-200 rounded-lg ${
+                  className={`font-display relative px-3 py-2 text-sm font-medium transition-colors duration-200 rounded-lg ${
                     isActive
-                      ? "text-acm-blue"
+                      ? "text-acm-blue font-semibold"
                       : "text-muted hover:text-dark-text"
                   }`}
                 >
@@ -64,7 +66,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.div
                       layoutId="navbar-indicator"
-                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-acm-yellow rounded-full"
+                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-acm-blue rounded-full"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -73,7 +75,7 @@ export default function Navbar() {
             })}
             <Link
               href="/join"
-              className="ml-4 px-5 py-2 bg-acm-blue text-white text-sm font-semibold rounded-lg hover:bg-acm-blue-dark transition-colors duration-200 shadow-sm hover:shadow-md"
+              className="ml-4 px-5 py-2 bg-acm-blue text-white text-sm font-semibold rounded-full hover:bg-acm-blue-dark transition-all duration-200 shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
             >
               Join Us
             </Link>
@@ -124,7 +126,7 @@ export default function Navbar() {
               <Link
                 href="/join"
                 onClick={() => setMobileOpen(false)}
-                className="block px-4 py-3 mt-2 bg-acm-blue text-white text-sm font-semibold rounded-lg text-center"
+                className="block px-4 py-3 mt-2 bg-acm-blue text-white text-sm font-semibold rounded-full text-center hover:bg-acm-blue-dark transition-colors"
               >
                 Join Us
               </Link>
